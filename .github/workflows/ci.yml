@@ -28,7 +28,7 @@ jobs:
         run: flake8 app tests --max-line-length=100
 
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Build Docker image
         run: docker build -t ridelink-api:ci .
