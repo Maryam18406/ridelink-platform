@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ridelink-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ridelink_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_local}
+      POSTGRES_DB: ${POSTGRES_DB:-ridelink_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: ridelink-api
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+
+volumes:
+  pgdata:
