@@ -1,4 +1,3 @@
-```sql
 -- 1. WHERE: Display completed trips
 SELECT *
 FROM TRIP
