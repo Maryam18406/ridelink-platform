@@ -1,0 +1,4 @@
+﻿VehicleID,DriverID,PlateNo,Color,Model,VehicleType
+1,1,ABC123,Black,Toyota Corolla,Car
+2,2,DEF456,White,Hyundai Elantra,Car
+3,3,GHI789,Silver,Nissan Sunny,Car

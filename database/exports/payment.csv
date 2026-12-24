@@ -1,0 +1,5 @@
+﻿PaymentID,TripID,Amount,Method,PaymentDate,PaymentStatus
+1,1,150,Cash,20/12/2026 10:30,Paid
+2,2,200,Card,20/12/2026 12:30,Paid
+3,3,100,Cash,21/12/2026 09:30,Paid
+4,5,90,Card,22/12/2026 16:30,Paid

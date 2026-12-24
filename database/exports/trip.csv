@@ -1,0 +1,6 @@
+﻿TripID,RiderID,DriverID,PickupLocation,Destination,TripDate,TripType,Fare,TripStatus
+1,1,1,Giza,Cairo,20/12/2026 10:00,Ride,150,Completed
+2,2,2,Dokki,Maadi,20/12/2026 12:00,Ride,200,Completed
+3,3,3,Nasr City,Heliopolis,21/12/2026 09:00,Delivery,100,Completed
+4,1,NULL,Giza,October,21/12/2026 14:00,Ride,120,Pending
+5,2,1,Mohandessin,Zamalek,22/12/2026 16:00,Ride,90,Completed
