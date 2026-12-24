@@ -1,0 +1,203 @@
+```json
+{
+  "RIDER": [
+    {
+      "RiderID": 1,
+      "FirstName": "Ahmed",
+      "LastName": "Hassan",
+      "PhoneNo": "01011111111",
+      "Email": "ahmed@gmail.com"
+    },
+    {
+      "RiderID": 2,
+      "FirstName": "Mona",
+      "LastName": "Ali",
+      "PhoneNo": "01022222222",
+      "Email": "mona@gmail.com"
+    },
+    {
+      "RiderID": 3,
+      "FirstName": "Omar",
+      "LastName": "Khaled",
+      "PhoneNo": "01033333333",
+      "Email": "omar@gmail.com"
+    }
+  ],
+  "DRIVER": [
+    {
+      "DriverID": 1,
+      "FirstName": "Mohamed",
+      "LastName": "Ibrahim",
+      "PhoneNo": "01111111111",
+      "Email": "mohamed@gmail.com",
+      "Availability": "Online",
+      "LicenseNo": "LIC001"
+    },
+    {
+      "DriverID": 2,
+      "FirstName": "Sara",
+      "LastName": "Mahmoud",
+      "PhoneNo": "01122222222",
+      "Email": "sara@gmail.com",
+      "Availability": "Offline",
+      "LicenseNo": "LIC002"
+    },
+    {
+      "DriverID": 3,
+      "FirstName": "Youssef",
+      "LastName": "Adel",
+      "PhoneNo": "01133333333",
+      "Email": "youssef@gmail.com",
+      "Availability": "Online",
+      "LicenseNo": "LIC003"
+    }
+  ],
+  "VEHICLE": [
+    {
+      "VehicleID": 1,
+      "DriverID": 1,
+      "PlateNo": "ABC123",
+      "Color": "Black",
+      "Model": "Toyota Corolla",
+      "VehicleType": "Car"
+    },
+    {
+      "VehicleID": 2,
+      "DriverID": 2,
+      "PlateNo": "DEF456",
+      "Color": "White",
+      "Model": "Hyundai Elantra",
+      "VehicleType": "Car"
+    },
+    {
+      "VehicleID": 3,
+      "DriverID": 3,
+      "PlateNo": "GHI789",
+      "Color": "Silver",
+      "Model": "Nissan Sunny",
+      "VehicleType": "Car"
+    }
+  ],
+  "TRIP": [
+    {
+      "TripID": 1,
+      "RiderID": 1,
+      "DriverID": 1,
+      "PickupLocation": "Giza",
+      "Destination": "Cairo",
+      "TripDate": "2026-12-20 10:00:00",
+      "TripType": "Ride",
+      "Fare": 150.00,
+      "TripStatus": "Completed"
+    },
+    {
+      "TripID": 2,
+      "RiderID": 2,
+      "DriverID": 2,
+      "PickupLocation": "Dokki",
+      "Destination": "Maadi",
+      "TripDate": "2026-12-20 12:00:00",
+      "TripType": "Ride",
+      "Fare": 200.00,
+      "TripStatus": "Completed"
+    },
+    {
+      "TripID": 3,
+      "RiderID": 3,
+      "DriverID": 3,
+      "PickupLocation": "Nasr City",
+      "Destination": "Heliopolis",
+      "TripDate": "2026-12-21 09:00:00",
+      "TripType": "Delivery",
+      "Fare": 100.00,
+      "TripStatus": "Completed"
+    },
+    {
+      "TripID": 4,
+      "RiderID": 1,
+      "DriverID": null,
+      "PickupLocation": "Giza",
+      "Destination": "October",
+      "TripDate": "2026-12-21 14:00:00",
+      "TripType": "Ride",
+      "Fare": 120.00,
+      "TripStatus": "Pending"
+    },
+    {
+      "TripID": 5,
+      "RiderID": 2,
+      "DriverID": 1,
+      "PickupLocation": "Mohandessin",
+      "Destination": "Zamalek",
+      "TripDate": "2026-12-22 16:00:00",
+      "TripType": "Ride",
+      "Fare": 90.00,
+      "TripStatus": "Completed"
+    }
+  ],
+  "PAYMENT": [
+    {
+      "PaymentID": 1,
+      "TripID": 1,
+      "Amount": 150.00,
+      "Method": "Cash",
+      "PaymentDate": "2026-12-20 10:30:00",
+      "PaymentStatus": "Paid"
+    },
+    {
+      "PaymentID": 2,
+      "TripID": 2,
+      "Amount": 200.00,
+      "Method": "Card",
+      "PaymentDate": "2026-12-20 12:30:00",
+      "PaymentStatus": "Paid"
+    },
+    {
+      "PaymentID": 3,
+      "TripID": 3,
+      "Amount": 100.00,
+      "Method": "Cash",
+      "PaymentDate": "2026-12-21 09:30:00",
+      "PaymentStatus": "Paid"
+    },
+    {
+      "PaymentID": 4,
+      "TripID": 5,
+      "Amount": 90.00,
+      "Method": "Card",
+      "PaymentDate": "2026-12-22 16:30:00",
+      "PaymentStatus": "Paid"
+    }
+  ],
+  "RATING": [
+    {
+      "RatingID": 1,
+      "TripID": 1,
+      "Score": 5,
+      "Comment": "Excellent service",
+      "RatingDate": "2026-12-20"
+    },
+    {
+      "RatingID": 2,
+      "TripID": 2,
+      "Score": 4,
+      "Comment": "Good driver",
+      "RatingDate": "2026-12-20"
+    },
+    {
+      "RatingID": 3,
+      "TripID": 3,
+      "Score": 5,
+      "Comment": "Very good delivery",
+      "RatingDate": "2026-12-21"
+    },
+    {
+      "RatingID": 4,
+      "TripID": 5,
+      "Score": 4,
+      "Comment": "Good experience",
+      "RatingDate": "2026-12-22"
+    }
+  ]
+}
+```
