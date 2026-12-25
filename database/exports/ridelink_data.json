@@ -1,4 +1,3 @@
-```json
 {
   "RIDER": [
     {
@@ -87,7 +86,7 @@
       "Destination": "Cairo",
       "TripDate": "2026-12-20 10:00:00",
       "TripType": "Ride",
-      "Fare": 150.00,
+      "Fare": 150.0,
       "TripStatus": "Completed"
     },
     {
@@ -98,7 +97,7 @@
       "Destination": "Maadi",
       "TripDate": "2026-12-20 12:00:00",
       "TripType": "Ride",
-      "Fare": 200.00,
+      "Fare": 200.0,
       "TripStatus": "Completed"
     },
     {
@@ -109,7 +108,7 @@
       "Destination": "Heliopolis",
       "TripDate": "2026-12-21 09:00:00",
       "TripType": "Delivery",
-      "Fare": 100.00,
+      "Fare": 100.0,
       "TripStatus": "Completed"
     },
     {
@@ -120,7 +119,7 @@
       "Destination": "October",
       "TripDate": "2026-12-21 14:00:00",
       "TripType": "Ride",
-      "Fare": 120.00,
+      "Fare": 120.0,
       "TripStatus": "Pending"
     },
     {
@@ -131,7 +130,7 @@
       "Destination": "Zamalek",
       "TripDate": "2026-12-22 16:00:00",
       "TripType": "Ride",
-      "Fare": 90.00,
+      "Fare": 90.0,
       "TripStatus": "Completed"
     }
   ],
@@ -139,7 +138,7 @@
     {
       "PaymentID": 1,
       "TripID": 1,
-      "Amount": 150.00,
+      "Amount": 150.0,
       "Method": "Cash",
       "PaymentDate": "2026-12-20 10:30:00",
       "PaymentStatus": "Paid"
@@ -147,7 +146,7 @@
     {
       "PaymentID": 2,
       "TripID": 2,
-      "Amount": 200.00,
+      "Amount": 200.0,
       "Method": "Card",
       "PaymentDate": "2026-12-20 12:30:00",
       "PaymentStatus": "Paid"
@@ -155,7 +154,7 @@
     {
       "PaymentID": 3,
       "TripID": 3,
-      "Amount": 100.00,
+      "Amount": 100.0,
       "Method": "Cash",
       "PaymentDate": "2026-12-21 09:30:00",
       "PaymentStatus": "Paid"
@@ -163,7 +162,7 @@
     {
       "PaymentID": 4,
       "TripID": 5,
-      "Amount": 90.00,
+      "Amount": 90.0,
       "Method": "Card",
       "PaymentDate": "2026-12-22 16:30:00",
       "PaymentStatus": "Paid"
@@ -200,4 +199,3 @@
     }
   ]
 }
-```
