@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0">
+<hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan"
+        testname="RideLink Performance Testing" enabled="true">
+        <boolProp name="TestPlan.functional_mode">false</boolProp>
+        <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+        <elementProp name="TestPlan.user_defined_variables"
+            elementType="Arguments" guiclass="ArgumentsPanel"
+            testclass="Arguments">
+            <collectionProp name="Arguments.arguments"/>
+        </elementProp>
+    </TestPlan>
+    <hashTree>
+        <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup"
+            testname="RideLink Concurrent Users" enabled="true">
+            <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+            <elementProp name="ThreadGroup.main_controller"
+                elementType="LoopController" guiclass="LoopControlPanel"
+                testclass="LoopController">
+                <boolProp name="LoopController.continue_forever">false</boolProp>
+                <stringProp name="LoopController.loops">${__P(loops,5)}</stringProp>
+            </elementProp>
+            <stringProp name="ThreadGroup.num_threads">${__P(users,10)}</stringProp>
+            <stringProp name="ThreadGroup.ramp_time">${__P(ramp,5)}</stringProp>
+            <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        </ThreadGroup>
+        <hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Riders" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/riders</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Drivers" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/drivers</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Vehicles" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/vehicles</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Trips" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/trips</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Payments" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/payments</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Get Ratings" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/ratings</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Calculate Revenue" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/payments/revenue</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui"
+        testclass="HTTPSamplerProxy" testname="Calculate Average Rating" enabled="true">
+        <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+        <stringProp name="HTTPSampler.port">8091</stringProp>
+        <stringProp name="HTTPSampler.protocol">http</stringProp>
+        <stringProp name="HTTPSampler.path">/api/ratings/average</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+        <ResponseAssertion guiclass="AssertionGui"
+            testclass="ResponseAssertion" testname="Verify HTTP 200" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+                <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+        </ResponseAssertion>
+        <hashTree/>
+    </hashTree>
+    
+        </hashTree>
+    </hashTree>
+</hashTree>
+</jmeterTestPlan>
