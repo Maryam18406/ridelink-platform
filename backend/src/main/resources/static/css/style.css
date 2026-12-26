@@ -1,0 +1,22 @@
+:root {
+    --brand: #0f4c5c;
+    --brand-dark: #0a3641;
+}
+
+body { background: #f4f6f7; }
+
+.app-nav { background: var(--brand); }
+
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-disabled-bg: var(--brand);
+    --bs-btn-disabled-border-color: var(--brand);
+}
+
+.card { border: 1px solid #dde3e6; }
+.stat-label { color: #52616b; font-size: 0.9rem; }
+.stat-value { color: var(--brand); font-size: 1.8rem; font-weight: 700; }
