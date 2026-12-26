@@ -20,3 +20,10 @@ body { background: #f4f6f7; }
 .card { border: 1px solid #dde3e6; }
 .stat-label { color: #52616b; font-size: 0.9rem; }
 .stat-value { color: var(--brand); font-size: 1.8rem; font-weight: 700; }
+
+.ai-text { white-space: pre-wrap; }
+.chat { height: 22rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+.bubble { max-width: 85%; padding: 0.5rem 0.75rem; border-radius: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.user { align-self: flex-end; background: var(--brand); color: #fff; }
+.bubble.assistant { align-self: flex-start; background: #e8edef; }
+.bubble.error { align-self: flex-start; background: #f8d7da; color: #58151c; }

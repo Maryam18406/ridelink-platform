@@ -43,6 +43,11 @@ public class PageController {
         return records(model, "ratings", "Ratings");
     }
 
+    @GetMapping("/assistant")
+    public String assistant() {
+        return "assistant";
+    }
+
     // All six management pages share the records.html template.
     private String records(Model model, String module, String title) {
         model.addAttribute("module", module);
