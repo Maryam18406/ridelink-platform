@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -35,13 +36,15 @@ public class AiController {
     }
 
     @PostMapping("/trips/{id}/summary")
-    public Map<String, String> summarizeTrip(@PathVariable("id") Integer id) {
-        return Map.of("text", aiService.summarizeTrip(id));
+    public Map<String, String> summarizeTrip(@PathVariable("id") Integer id,
+                                             @RequestParam(name = "style", required = false) String style) {
+        return Map.of("text", aiService.summarizeTrip(id, style));
     }
 
     @PostMapping("/chat")
-    public Map<String, String> chat(@RequestBody ChatRequest request) {
-        return Map.of("text", aiService.chat(request.messages()));
+    public Map<String, String> chat(@RequestBody ChatRequest request,
+                                    @RequestParam(name = "style", required = false) String style) {
+        return Map.of("text", aiService.chat(request.messages(), style));
     }
 
     @ExceptionHandler(AiException.class)
