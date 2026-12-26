@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Build and backend tests
+    runs-on: ubuntu-24.04
+    env:
+      TEST_DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Create the test database
+        run: |
+          sudo systemctl start mysql
+          export MYSQL_PWD=root
+          mysql -u root -e "
+            CREATE DATABASE ridelink_test;
+            CREATE USER 'ridelink_test_app'@'localhost' IDENTIFIED BY '$TEST_DB_PASSWORD';
+            GRANT SELECT, INSERT, UPDATE, DELETE ON ridelink_test.* TO 'ridelink_test_app'@'localhost';"
+          mysql -u root ridelink_test < database/ridelink.sql > /dev/null
+
+      - name: Build and test
+        working-directory: backend
+        # The default context test is excluded, as in the Backend Testing Report
+        run: |
+          chmod +x mvnw
+          ./mvnw -B verify '-Dtest=!RidelinkApplicationTests'
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backend-test-results
+          path: backend/target/surefire-reports
+
+  ui-tests:
+    name: Docker and Selenium tests
+    needs: backend-tests
+    runs-on: ubuntu-24.04
+    env:
+      DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start RideLink with Docker
+        run: docker compose up --build --detach
+
+      - name: Wait until RideLink is healthy
+        run: |
+          for i in $(seq 60); do
+            if curl -fs http://localhost:8090/actuator/health; then exit 0; fi
+            sleep 2
+          done
+          echo "RideLink did not start"
+          exit 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run the Selenium tests
+        run: |
+          pip install -r testing/ui/requirements.txt
+          python -m pytest testing/ui -v --junitxml=ui-results.xml
+
+      - name: Save the application log
+        if: always()
+        run: docker compose logs app > app-log.txt
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ui-test-results
+          path: |
+            ui-results.xml
+            app-log.txt
+            testing/ui/screenshots
