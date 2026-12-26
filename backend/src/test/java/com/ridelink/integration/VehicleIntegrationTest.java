@@ -408,7 +408,7 @@ class VehicleIntegrationTest {
         DataIntegrityViolationException exception =
                 assertThrows(DataIntegrityViolationException.class,
                         () -> jdbcTemplate.update(
-                                "INSERT INTO VEHICLE " +
+                                "INSERT INTO vehicle " +
                                 "(DriverID, PlateNo, Color, Model, VehicleType) " +
                                 "VALUES (?, ?, ?, ?, ?)",
                                 -1,

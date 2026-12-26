@@ -513,7 +513,7 @@ class TripIntegrationTest {
         DataIntegrityViolationException exception =
                 assertThrows(DataIntegrityViolationException.class,
                         () -> jdbcTemplate.update(
-                                "INSERT INTO TRIP " +
+                                "INSERT INTO trip " +
                                 "(RiderID, DriverID, PickupLocation, " +
                                 "Destination, TripDate, TripType, " +
                                 "Fare, TripStatus) " +
@@ -562,6 +562,6 @@ class TripIntegrationTest {
 
         assertThrows(DataIntegrityViolationException.class,
                 () -> jdbcTemplate.update(
-                        "DELETE FROM TRIP WHERE TripID = ?", 1));
+                        "DELETE FROM trip WHERE TripID = ?", 1));
     }
 }

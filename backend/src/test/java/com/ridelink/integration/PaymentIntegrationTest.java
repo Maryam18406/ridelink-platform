@@ -417,7 +417,7 @@ class PaymentIntegrationTest {
         DataIntegrityViolationException exception =
                 assertThrows(DataIntegrityViolationException.class,
                         () -> jdbcTemplate.update(
-                                "INSERT INTO PAYMENT " +
+                                "INSERT INTO payment " +
                                 "(TripID, Amount, Method, " +
                                 "PaymentDate, PaymentStatus) " +
                                 "VALUES (?, ?, ?, ?, ?)",
@@ -445,7 +445,7 @@ class PaymentIntegrationTest {
         org.springframework.jdbc.UncategorizedSQLException exception =
                 assertThrows(org.springframework.jdbc.UncategorizedSQLException.class,
                         () -> jdbcTemplate.update(
-                                "INSERT INTO PAYMENT " +
+                                "INSERT INTO payment " +
                                 "(TripID, Amount, Method, " +
                                 "PaymentDate, PaymentStatus) " +
                                 "VALUES (?, ?, ?, ?, ?)",

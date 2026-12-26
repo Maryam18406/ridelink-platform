@@ -456,7 +456,7 @@ class RatingIntegrationTest {
         DataAccessException exception =
                 assertThrows(DataAccessException.class,
                         () -> jdbcTemplate.update(
-                                "INSERT INTO RATING " +
+                                "INSERT INTO rating " +
                                 "(TripID, Score, Comment, RatingDate) " +
                                 "VALUES (?, ?, ?, ?)",
                                 tripId,

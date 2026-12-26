@@ -24,13 +24,15 @@ jobs:
           cache: maven
 
       - name: Create the test database
+        # MySQL 8.0 hides foreign key details (errors 1451 and 1452) from accounts
+        # with fewer rights. This account can only reach the temporary test database.
         run: |
           sudo systemctl start mysql
           export MYSQL_PWD=root
           mysql -u root -e "
             CREATE DATABASE ridelink_test;
             CREATE USER 'ridelink_test_app'@'localhost' IDENTIFIED BY '$TEST_DB_PASSWORD';
-            GRANT SELECT, INSERT, UPDATE, DELETE ON ridelink_test.* TO 'ridelink_test_app'@'localhost';"
+            GRANT ALL PRIVILEGES ON ridelink_test.* TO 'ridelink_test_app'@'localhost';"
           mysql -u root ridelink_test < database/ridelink.sql > /dev/null
 
       - name: Build and test
