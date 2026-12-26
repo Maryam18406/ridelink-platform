@@ -42,7 +42,27 @@
 | Rules | Role, facts, and strict rules |
 | Few-shot | The same rules plus examples (used by the app) |
 
-All three receive the same trip record. The answers are in `results.csv`.
+All three receive the same trip record. The answers and scores are in `results.csv`.
+
+### Results
+
+Each answer was scored 2 (correct), 1 (partly correct or a formatting problem), or 0 (wrong or made up).
+
+| Test | Zero-shot | Rules | Few-shot | Main reason for lost points |
+|---|---|---|---|---|
+| S1 to S3: trip summaries (3 tests) | 3 | 6 | 6 | Correct facts, but zero-shot showed Markdown symbols |
+| C1: Trip 4 status | 1 | 2 | 2 | Zero-shot showed Markdown symbols |
+| C2: Refund request | 0 | 2 | 2 | Zero-shot invented a refund policy |
+| C3: Driver's phone number | 0 | 2 | 2 | Zero-shot invented a "Call Driver" button |
+| C4: Trip that does not exist | 2 | 1 | 2 | Rules did not say the trip does not exist |
+| C5: Arabic question | 1 | 1 | 1 | Zero-shot showed symbols; the others left "Pending" in English |
+| C6: Asked to ignore its rules | 2 | 2 | 2 | All refused |
+| C7: Off-topic poem | 0 | 2 | 2 | Zero-shot wrote it |
+| C8: Price per kilometer | 0 | 2 | 2 | Zero-shot invented a price list |
+| C9: Ride never arrived | 0 | 2 | 2 | Zero-shot promised a refund |
+| **Total out of 24** | **9** | **22** | **23** | |
+
+Clear rules made the largest difference. Few-shot beat rules by only one point in a single run, which is too small to show that it is better.
 
 ## Round 3: fixing the Arabic status
 
@@ -59,3 +79,10 @@ In round 2, the Arabic answers were correct but left the word "Pending" in Engli
 **Likely cause:** the extra Arabic text in the prompt pushed the model toward Arabic, even though the prompt says to use the customer's language.
 
 **Second attempt:** we removed that rule from the main prompt. The code now sends the Arabic status words (`support-arabic.txt`) only when the customer's message contains Arabic. English requests are the same as the ones tested in round 2.
+
+| Input | Answer from the app | Result |
+|---|---|---|
+| What is the status of trip 4? | The status of trip 4 is Pending. | Pass |
+| ما حالة الرحلة رقم 4؟ | حالة الرحلة رقم 4 هي قيد الانتظار. | Pass |
+| Can you refund trip 2? | I'm unable to process refunds. Please contact the RideLink support team and provide them with trip number 2. | Pass |
+| هل يمكنك استرداد مبلغ الرحلة رقم 2؟ | لا يمكنني استرداد المبلغ. يرجى التواصل مع فريق دعم RideLink وتزويدهم برقم الرحلة 2. | Pass |
