@@ -5,12 +5,12 @@
 | Attribute | Target | How it is checked | Result |
 |---|---|---|---|
 | Functional correctness | All selected backend tests pass | 388 JUnit tests | Passed (backend testing report) |
-| Usability | Errors are explained next to the field | Selenium and acceptance tests | To record |
+| Usability | Errors are explained next to the field | Selenium and acceptance tests | Passed: 14 Selenium and 15 manual acceptance tests |
 | Performance | 95% of API reads finish within 500 ms with 100 users | JMeter | Passed: 95% within 4 ms, local test |
 | Reliability | No failed requests in the load tests | JMeter | Passed: 0 errors in 6,400 requests |
 | Security | Only allowed users can read personal data | Security assessment | **Not met:** no login |
 | Maintainability | One template serves all six management pages | Code review | Met |
-| Portability | Starts on another computer with one command | Docker job in the pipeline | To record |
+| Portability | Starts on another computer with one command | Docker job in the pipeline | Passed on Ubuntu CI and macOS local Docker |
 | AI answer quality | At least 20 of 24 points | 12 scored test cases | Passed: 23 of 24 |
 
 ## Quality activities
@@ -39,3 +39,37 @@
 - `/actuator/metrics` gives request counts, times, and memory use.
 - Each API request is logged with its method, path, status, and time. Request contents are never logged.
 - Logs are kept in `logs/ridelink.log`, with up to seven days of older files.
+
+
+## Final verification results
+
+- Manual acceptance testing: 15/15 passed.
+- Selenium UI testing: 14/14 passed in 17.58 seconds.
+- GitHub Actions workflow #5: successful, duration 2m 7s.
+- Docker: application and MySQL 8.4 containers running successfully.
+- Monitoring: Actuator health returned UP and startup logs were verified.
+- AI: accurate trip summary, English and Arabic status responses,
+  and refund refusal verified.
+- Cleanup: original database totals restored.
+- Access control remains a documented unresolved security limitation.
+
+## Manual versus automated testing comparison
+
+| Method | Contribution | Limitation |
+|---|---|---|
+| Manual acceptance testing | Verified real browser workflows, usability, responsive design and AI responses | Requires human execution and judgment |
+| JUnit testing | Verified backend services, integration and HTTP behavior | Does not independently verify the visual interface |
+| Selenium testing | Automated browser workflows and validation checks | Does not cover every manual scenario |
+| JMeter testing | Measured API response times and error rates | Local read-only workload, not production capacity |
+
+Both approaches were used to provide complementary verification.
+
+### Final monitoring verification
+
+- Application health: UP.
+- HTTP request metrics: verified.
+- JVM memory metrics: verified.
+- Application log file: verified.
+- Docker application and MySQL containers: operational.
+
+Verification completed on macOS on 26 December 2026.
