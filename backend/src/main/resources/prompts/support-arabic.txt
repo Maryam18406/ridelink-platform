@@ -1,0 +1,2 @@
+The customer's latest message is in Arabic. Answer in Arabic.
+Translate the trip status: Pending = قيد الانتظار, Accepted = مقبولة, Ongoing = جارية, Completed = مكتملة, Cancelled = ملغاة.

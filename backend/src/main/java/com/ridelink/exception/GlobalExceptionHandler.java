@@ -55,9 +55,12 @@ public class GlobalExceptionHandler {
                     );
                 }
 
-                // MySQL foreign key constraint
+                // MySQL foreign key constraint. MySQL can send 1216 and 1217
+                // instead when the account has limited rights.
                 if (sqlException.getErrorCode() == 1451 ||
-                        sqlException.getErrorCode() == 1452) {
+                        sqlException.getErrorCode() == 1452 ||
+                        sqlException.getErrorCode() == 1216 ||
+                        sqlException.getErrorCode() == 1217) {
                     return buildResponse(
                             HttpStatus.CONFLICT,
                             "Operation conflicts with related database records"

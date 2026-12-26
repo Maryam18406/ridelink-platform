@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${title})}"></head>
+<body>
+<nav th:replace="~{fragments :: nav(${module})}"></nav>
+
+<main id="page" class="container py-4" th:attr="data-module=${module}">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0" th:text="${title}">Records</h1>
+        <button id="addButton" class="btn btn-primary" type="button">Add</button>
+    </div>
+    <div id="message" role="alert"></div>
+
+    <label class="visually-hidden" for="search">Search</label>
+    <input id="search" class="form-control mb-3" type="search" placeholder="Search this table">
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr id="headings"></tr></thead>
+                <tbody id="rows"><tr><td>Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="recordModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <form id="recordForm" class="modal-content" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="modalTitle"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="formMessage" role="alert"></div>
+                <div id="formFields"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button id="saveButton" type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/modules.js"></script>
+<script src="/js/records.js"></script>
+</body>
+</html>
