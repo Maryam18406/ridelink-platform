@@ -1,0 +1,41 @@
+
+[1;36m========== STEP 5  MongoDB ==========[0m
+HDFS is up: http://localhost:9870
+MongoDB is up
+[time] mongo_insert_s: 1.39s
+
+Q1 long card trips, projection and sort
+{'pickup': {'zone': 'Murray Hill'}, 'distance_mi': 52.58, 'payment': {'total': 82.0}}
+{'pickup': {'zone': 'JFK Airport'}, 'distance_mi': 37.08, 'payment': {'total': 203.95}}
+{'pickup': {'zone': 'JFK Airport'}, 'distance_mi': 37.01, 'payment': {'total': 188.13}}
+
+Q2 average fare and duration per borough
+{'_id': 'Manhattan', 'trips': 180719, 'avg_fare': 15.196364743054133, 'avg_min': 13.487419695770782}
+{'_id': 'Queens', 'trips': 16927, 'avg_fare': 51.28274413658652, 'avg_min': 34.15650735511313}
+{'_id': 'Brooklyn', 'trips': 1878, 'avg_fare': 28.811400425985088, 'avg_min': 32.467625133120336}
+{'_id': 'Bronx', 'trips': 471, 'avg_fare': 31.95484076433121, 'avg_min': 38.611252653927814}
+{'_id': 'Staten Island', 'trips': 5, 'avg_fare': 42.992000000000004, 'avg_min': 24.880000000000003}
+
+Q3 busiest zone-hours
+{'zone': 'Midtown Center', 'hour': 18, 'trips': 868}
+{'zone': 'Midtown Center', 'hour': 17, 'trips': 865}
+{'zone': 'Midtown Center', 'hour': 16, 'trips': 793}
+{'zone': 'Upper East Side South', 'hour': 14, 'trips': 777}
+{'zone': 'Midtown Center', 'hour': 19, 'trips': 770}
+
+Q4 index effect on a zone + hour lookup
+{'before': {'docs_examined': 200000, 'ms': 46}, 'after': {'docs_examined': 605, 'ms': 3}}
+
+Q5 geo: zones with pickups within 2 km of Times Square, nearest first
+{'_id': 'Times Sq/Theatre District', 'metres': 230.2778628177923, 'trips': 7005, 'avg_total': 27.034591006423984}
+{'_id': 'Garment District', 'metres': 571.2378741424378, 'trips': 3128, 'avg_total': 24.086703964194374}
+{'_id': 'Clinton East', 'metres': 598.6374158157404, 'trips': 5303, 'avg_total': 22.711223835564773}
+{'_id': 'Midtown Center', 'metres': 657.8805639248461, 'trips': 9517, 'avg_total': 24.273604076914992}
+{'_id': 'Midtown North', 'metres': 978.8219342097801, 'trips': 5892, 'avg_total': 23.755599117447385}
+{'_id': 'Midtown South', 'metres': 1049.5810623565847, 'trips': 4626, 'avg_total': 24.14021833117164}
+{'_id': 'Midtown East', 'metres': 1117.909141544472, 'trips': 7082, 'avg_total': 23.42588675515391}
+{'_id': 'Penn Station/Madison Sq West', 'metres': 1208.8719010081074, 'trips': 6866, 'avg_total': 24.429254296533646}
+Q6 geoWithin lower Manhattan box: 30135
+[time] sql_insert_s: 0.71s
+
+Same answer from both. Mongo 88.4 ms, SQL joins 93.6 ms

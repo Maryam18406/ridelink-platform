@@ -1,0 +1,14 @@
+
+[1;36m========== STEP 2  MapReduce vs Spark RDD ==========[0m
+HDFS is up: http://localhost:9870
+mapreduce run 1 8.2 s
+mapreduce run 2 7.5 s
+mapreduce run 3 8.5 s
+spark_rdd run 1 9.7 s
+spark_rdd run 2 9.6 s
+spark_rdd run 3 9.4 s
+identical results: 5764 keys, top: [(41872, '161,18'), (40995, '161,17'), (35698, '161,19'), (35223, '161,16'), (34887, '236,15')]
+[time] first_pass: 3.91s
+[time] cached_pass: 0.28s
+[time] dataframe_s: 4.21s
+chart: 02_mr_vs_rdd.png
