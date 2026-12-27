@@ -1,0 +1,592 @@
+{
+ "data": {
+  "raw_rows": 9554778,
+  "raw_csv_mb": 840.5,
+  "zones": 263
+ },
+ "test_data": false,
+ "hdfs": {
+  "block_mb": 128,
+  "replication": 1,
+  "blocks": 9,
+  "healthy": true
+ },
+ "mr_vs_rdd": {
+  "mapreduce_s": [
+   8.2,
+   7.5,
+   8.5
+  ],
+  "rdd_s": [
+   9.7,
+   9.6,
+   9.4
+  ],
+  "mapreduce_median": 8.2,
+  "rdd_median": 9.6,
+  "keys": 5764,
+  "top": [
+   {
+    "zone_hour": "161,18",
+    "trips": 41872
+   },
+   {
+    "zone_hour": "161,17",
+    "trips": 40995
+   },
+   {
+    "zone_hour": "161,19",
+    "trips": 35698
+   },
+   {
+    "zone_hour": "161,16",
+    "trips": 35223
+   },
+   {
+    "zone_hour": "236,15",
+    "trips": 34887
+   }
+  ],
+  "cores": 8,
+  "first_pass": 3.91,
+  "cached_pass": 0.28,
+  "dataframe_s": 4.21
+ },
+ "clean": {
+  "raw_rows": 9554778,
+  "clean_rows": 9073919,
+  "failed_rule": {
+   "pickup inside study period": 21,
+   "duration 1 to 180 min": 115627,
+   "distance 0.1 to 100 miles": 246913,
+   "fare $2.50 to $500": 153953,
+   "known zones (1 to 263)": 95875
+  },
+  "missing_passenger_count": 751962,
+  "summary": {
+   "mean": {
+    "fare_amount": 18.42,
+    "trip_distance": 3.25,
+    "duration_min": 15.48,
+    "tip_amount": 3.33,
+    "speed_mph": 11.21,
+    "passenger_count": 1.31
+   },
+   "stddev": {
+    "fare_amount": 15.59,
+    "trip_distance": 4.14,
+    "duration_min": 12.23,
+    "tip_amount": 3.75,
+    "speed_mph": 6.32,
+    "passenger_count": 0.82
+   },
+   "min": {
+    "fare_amount": 2.5,
+    "trip_distance": 0.1,
+    "duration_min": 1.0,
+    "tip_amount": 0.0,
+    "speed_mph": 0.04,
+    "passenger_count": 0.0
+   },
+   "25%": {
+    "fare_amount": 9.3,
+    "trip_distance": 1.05,
+    "duration_min": 7.52,
+    "tip_amount": 1.0,
+    "speed_mph": 7.26,
+    "passenger_count": 1.0
+   },
+   "50%": {
+    "fare_amount": 12.8,
+    "trip_distance": 1.74,
+    "duration_min": 12.13,
+    "tip_amount": 2.72,
+    "speed_mph": 9.57,
+    "passenger_count": 1.0
+   },
+   "75%": {
+    "fare_amount": 20.5,
+    "trip_distance": 3.21,
+    "duration_min": 19.37,
+    "tip_amount": 4.2,
+    "speed_mph": 12.96,
+    "passenger_count": 1.0
+   },
+   "max": {
+    "fare_amount": 500.0,
+    "trip_distance": 80.0,
+    "duration_min": 179.72,
+    "tip_amount": 999.99,
+    "speed_mph": 79.24,
+    "passenger_count": 9.0
+   }
+  },
+  "corr_cols": [
+   "fare_amount",
+   "trip_distance",
+   "duration_min",
+   "tip_amount",
+   "speed_mph",
+   "passenger_count"
+  ],
+  "corr": [
+   [
+    1.0,
+    0.957,
+    0.853,
+    0.608,
+    0.622,
+    0.036
+   ],
+   [
+    0.957,
+    1.0,
+    0.795,
+    0.589,
+    0.723,
+    0.033
+   ],
+   [
+    0.853,
+    0.795,
+    1.0,
+    0.485,
+    0.277,
+    0.024
+   ],
+   [
+    0.608,
+    0.589,
+    0.485,
+    1.0,
+    0.405,
+    0.031
+   ],
+   [
+    0.622,
+    0.723,
+    0.277,
+    0.405,
+    1.0,
+    0.015
+   ],
+   [
+    0.036,
+    0.033,
+    0.024,
+    0.031,
+    0.015,
+    1.0
+   ]
+  ],
+  "h1": {
+   "mean_1": 14.415,
+   "mean_0": 15.897,
+   "t": -178.35,
+   "p": 0.0,
+   "cohens_d": -0.126
+  },
+  "h2": {
+   "chi2": 150.3,
+   "p": 1.5282415063094553e-34,
+   "cramers_v": 0.0042,
+   "card_share_weekday": 0.8517,
+   "card_share_weekend": 0.8483
+  }
+ },
+ "sql": {
+  "times": {
+   "avg_fare_duration": {
+    "csv": 4.52,
+    "pq": 0.54
+   },
+   "peak_hours": {
+    "csv": 3.09,
+    "pq": 0.17
+   },
+   "peak_hour_per_zone": {
+    "csv": 3.69,
+    "pq": 0.39
+   },
+   "airport_filter": {
+    "csv": 3.18,
+    "pq": 0.16
+   }
+  },
+  "answers": {
+   "avg_fare_duration": [
+    {
+     "PULocationID": 161,
+     "pu_zone": "Midtown Center",
+     "trips": 438670,
+     "avg_fare": 15.79,
+     "avg_min": 14.4
+    },
+    {
+     "PULocationID": 237,
+     "pu_zone": "Upper East Side South",
+     "trips": 427258,
+     "avg_fare": 12.69,
+     "avg_min": 11.4
+    },
+    {
+     "PULocationID": 236,
+     "pu_zone": "Upper East Side North",
+     "trips": 404234,
+     "avg_fare": 13.22,
+     "avg_min": 11.6
+    },
+    {
+     "PULocationID": 132,
+     "pu_zone": "JFK Airport",
+     "trips": 386805,
+     "avg_fare": 61.95,
+     "avg_min": 40.2
+    },
+    {
+     "PULocationID": 162,
+     "pu_zone": "Midtown East",
+     "trips": 325649,
+     "avg_fare": 15.36,
+     "avg_min": 13.9
+    },
+    {
+     "PULocationID": 230,
+     "pu_zone": "Times Sq/Theatre District",
+     "trips": 316236,
+     "avg_fare": 18.14,
+     "avg_min": 15.7
+    },
+    {
+     "PULocationID": 186,
+     "pu_zone": "Penn Station/Madison Sq West",
+     "trips": 308858,
+     "avg_fare": 16.41,
+     "avg_min": 16.0
+    },
+    {
+     "PULocationID": 142,
+     "pu_zone": "Lincoln Square East",
+     "trips": 305976,
+     "avg_fare": 13.84,
+     "avg_min": 12.1
+    },
+    {
+     "PULocationID": 138,
+     "pu_zone": "LaGuardia Airport",
+     "trips": 272972,
+     "avg_fare": 41.65,
+     "avg_min": 28.2
+    },
+    {
+     "PULocationID": 239,
+     "pu_zone": "Upper West Side South",
+     "trips": 271885,
+     "avg_fare": 13.9,
+     "avg_min": 11.9
+    }
+   ],
+   "peak_hours": [
+    {
+     "pickup_hour": 18,
+     "trips": 658041
+    },
+    {
+     "pickup_hour": 17,
+     "trips": 623960
+    },
+    {
+     "pickup_hour": 19,
+     "trips": 583265
+    },
+    {
+     "pickup_hour": 16,
+     "trips": 565870
+    },
+    {
+     "pickup_hour": 15,
+     "trips": 554812
+    }
+   ],
+   "peak_hour_per_zone": [
+    {
+     "pu_zone": "Midtown Center",
+     "pickup_hour": 18,
+     "trips": 40616,
+     "r": 1
+    },
+    {
+     "pu_zone": "Upper East Side North",
+     "pickup_hour": 15,
+     "trips": 33898,
+     "r": 1
+    },
+    {
+     "pu_zone": "Upper East Side South",
+     "pickup_hour": 14,
+     "trips": 33337,
+     "r": 1
+    },
+    {
+     "pu_zone": "Midtown East",
+     "pickup_hour": 18,
+     "trips": 30454,
+     "r": 1
+    },
+    {
+     "pu_zone": "JFK Airport",
+     "pickup_hour": 16,
+     "trips": 29683,
+     "r": 1
+    },
+    {
+     "pu_zone": "Times Sq/Theatre District",
+     "pickup_hour": 22,
+     "trips": 27714,
+     "r": 1
+    },
+    {
+     "pu_zone": "Lincoln Square East",
+     "pickup_hour": 21,
+     "trips": 24948,
+     "r": 1
+    },
+    {
+     "pu_zone": "Midtown North",
+     "pickup_hour": 18,
+     "trips": 23342,
+     "r": 1
+    },
+    {
+     "pu_zone": "Murray Hill",
+     "pickup_hour": 18,
+     "trips": 20978,
+     "r": 1
+    },
+    {
+     "pu_zone": "LaGuardia Airport",
+     "pickup_hour": 14,
+     "trips": 20694,
+     "r": 1
+    }
+   ],
+   "airport_filter": [
+    {
+     "trips": 326624,
+     "avg_total": 88.84
+    }
+   ]
+  },
+  "csv_mb": 1529.6,
+  "parquet_mb": 307.5
+ },
+ "mongo": {
+  "mock": false,
+  "documents": 200000,
+  "mongo_agg_ms": 88.4,
+  "by_borough": [
+   {
+    "_id": "Manhattan",
+    "trips": 180719,
+    "avg_fare": 15.196364743054133,
+    "avg_min": 13.487419695770782
+   },
+   {
+    "_id": "Queens",
+    "trips": 16927,
+    "avg_fare": 51.28274413658652,
+    "avg_min": 34.15650735511313
+   },
+   {
+    "_id": "Brooklyn",
+    "trips": 1878,
+    "avg_fare": 28.811400425985088,
+    "avg_min": 32.467625133120336
+   },
+   {
+    "_id": "Bronx",
+    "trips": 471,
+    "avg_fare": 31.95484076433121,
+    "avg_min": 38.611252653927814
+   },
+   {
+    "_id": "Staten Island",
+    "trips": 5,
+    "avg_fare": 42.992000000000004,
+    "avg_min": 24.880000000000003
+   }
+  ],
+  "busy": [
+   {
+    "zone": "Midtown Center",
+    "hour": 18,
+    "trips": 868
+   },
+   {
+    "zone": "Midtown Center",
+    "hour": 17,
+    "trips": 865
+   },
+   {
+    "zone": "Midtown Center",
+    "hour": 16,
+    "trips": 793
+   },
+   {
+    "zone": "Upper East Side South",
+    "hour": 14,
+    "trips": 777
+   },
+   {
+    "zone": "Midtown Center",
+    "hour": 19,
+    "trips": 770
+   }
+  ],
+  "index": {
+   "before": {
+    "docs_examined": 200000,
+    "ms": 46
+   },
+   "after": {
+    "docs_examined": 605,
+    "ms": 3
+   }
+  },
+  "geo_ms": 328.9,
+  "near": [
+   {
+    "_id": "Times Sq/Theatre District",
+    "metres": 230.2778628177923,
+    "trips": 7005,
+    "avg_total": 27.034591006423984
+   },
+   {
+    "_id": "Garment District",
+    "metres": 571.2378741424378,
+    "trips": 3128,
+    "avg_total": 24.086703964194374
+   },
+   {
+    "_id": "Clinton East",
+    "metres": 598.6374158157404,
+    "trips": 5303,
+    "avg_total": 22.711223835564773
+   },
+   {
+    "_id": "Midtown Center",
+    "metres": 657.8805639248461,
+    "trips": 9517,
+    "avg_total": 24.273604076914992
+   },
+   {
+    "_id": "Midtown North",
+    "metres": 978.8219342097801,
+    "trips": 5892,
+    "avg_total": 23.755599117447385
+   },
+   {
+    "_id": "Midtown South",
+    "metres": 1049.5810623565847,
+    "trips": 4626,
+    "avg_total": 24.14021833117164
+   },
+   {
+    "_id": "Midtown East",
+    "metres": 1117.909141544472,
+    "trips": 7082,
+    "avg_total": 23.42588675515391
+   },
+   {
+    "_id": "Penn Station/Madison Sq West",
+    "metres": 1208.8719010081074,
+    "trips": 6866,
+    "avg_total": 24.429254296533646
+   }
+  ],
+  "in_lower_manhattan": 30135,
+  "mongo_mb": 8.6,
+  "sql_agg_ms": 93.6,
+  "sql_mb": 24.1,
+  "mongo_insert_s": 1.39,
+  "sql_insert_s": 0.71
+ },
+ "mllib": {
+  "regression": {
+   "fare_amount": {
+    "baseline (mean)": {
+     "rmse": 15.595,
+     "mae": 10.547,
+     "r2": -0.0
+    },
+    "linear regression": {
+     "rmse": 4.346,
+     "mae": 2.524,
+     "r2": 0.922
+    },
+    "best_regParam": 0.001,
+    "gradient-boosted trees": {
+     "rmse": 4.678,
+     "mae": 2.116,
+     "r2": 0.91
+    }
+   },
+   "duration_min": {
+    "baseline (mean)": {
+     "rmse": 12.213,
+     "mae": 8.516,
+     "r2": -0.0
+    },
+    "linear regression": {
+     "rmse": 6.466,
+     "mae": 4.236,
+     "r2": 0.72
+    },
+    "best_regParam": 0.1,
+    "gradient-boosted trees": {
+     "rmse": 6.923,
+     "mae": 3.427,
+     "r2": 0.679
+    }
+   }
+  },
+  "sample_rows": 299187,
+  "demand": {
+   "same hour last week": {
+    "rmse": 27.68,
+    "mae": 15.833,
+    "r2": 0.909
+   },
+   "MLlib GBT": {
+    "rmse": 23.458,
+    "mae": 13.834,
+    "r2": 0.935
+   }
+  },
+  "importance": {
+   "hour": 0.052,
+   "dow": 0.029,
+   "is_weekend": 0.004,
+   "lag1": 0.191,
+   "lag2": 0.01,
+   "lag3": 0.023,
+   "lag24": 0.034,
+   "lag168": 0.634,
+   "mean24": 0.022
+  },
+  "train_rows": 84000,
+  "test_rows": 16800,
+  "gbt_train_s": 15.99
+ },
+ "deep": {
+  "demand": {
+   "rmse": 25.123,
+   "mae": 14.666,
+   "r2": 0.925
+  },
+  "epochs": 78,
+  "params": 114354,
+  "zones": 50,
+  "lstm_train_s": 27.91
+ }
+}

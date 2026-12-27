@@ -1,0 +1,9 @@
+
+[1;36m========== STEP 6  Machine learning with MLlib ==========[0m
+HDFS is up: http://localhost:9870
+fare_amount {'baseline (mean)': {'rmse': 15.595, 'mae': 10.547, 'r2': -0.0}, 'linear regression': {'rmse': 4.346, 'mae': 2.524, 'r2': 0.922}, 'best_regParam': 0.001, 'gradient-boosted trees': {'rmse': 4.678, 'mae': 2.116, 'r2': 0.91}}
+duration_min {'baseline (mean)': {'rmse': 12.213, 'mae': 8.516, 'r2': -0.0}, 'linear regression': {'rmse': 6.466, 'mae': 4.236, 'r2': 0.72}, 'best_regParam': 0.1, 'gradient-boosted trees': {'rmse': 6.923, 'mae': 3.427, 'r2': 0.679}}
+chart: 06_duration.png
+[time] gbt_train_s: 15.99s
+demand {'same hour last week': {'rmse': 27.68, 'mae': 15.833, 'r2': 0.909}, 'MLlib GBT': {'rmse': 23.458, 'mae': 13.834, 'r2': 0.935}}
+importance {'hour': 0.052, 'dow': 0.029, 'is_weekend': 0.004, 'lag1': 0.191, 'lag2': 0.01, 'lag3': 0.023, 'lag24': 0.034, 'lag168': 0.634, 'mean24': 0.022}
