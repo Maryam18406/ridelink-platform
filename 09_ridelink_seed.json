@@ -1,0 +1,65 @@
+{
+ "rows": {
+  "rider": 3,
+  "driver": 3,
+  "vehicle": 3,
+  "trip": 5,
+  "payment": 4,
+  "rating": 4
+ },
+ "totals": {
+  "trips": 5,
+  "avg_fare": 132.0,
+  "revenue": 540.0,
+  "avg_rating": 4.5
+ },
+ "zone_hour": [
+  [
+   "Dokki",
+   12,
+   1
+  ],
+  [
+   "Giza",
+   10,
+   1
+  ],
+  [
+   "Giza",
+   14,
+   1
+  ],
+  [
+   "Mohandessin",
+   16,
+   1
+  ],
+  [
+   "Nasr City",
+   9,
+   1
+  ]
+ ],
+ "avg_fare": [
+  {
+   "pu_zone": "Giza",
+   "trips": 2,
+   "avg_fare": 135.0
+  },
+  {
+   "pu_zone": "Dokki",
+   "trips": 1,
+   "avg_fare": 200.0
+  },
+  {
+   "pu_zone": "Mohandessin",
+   "trips": 1,
+   "avg_fare": 90.0
+  },
+  {
+   "pu_zone": "Nasr City",
+   "trips": 1,
+   "avg_fare": 100.0
+  }
+ ]
+}
