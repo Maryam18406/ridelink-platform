@@ -50,3 +50,10 @@ spark-submit --master local[*] 09_ridelink_seed.py
 It checks that the CSV and JSON files match and that every key is valid, joins the tables into one row per trip, saves them as Parquet, and runs the zone and hour count and the fare query on them.
 Names, phone numbers and emails are left out. The output goes to `results/09_ridelink_seed.json`, and the taxi results do not change.
 Check: the revenue is 540.0 and the average rating is 4.5, the same as on the RideLink dashboard.
+
+## Team
+| Member | Work | Explains in the presentation |
+|---|---|---|
+| Ibrahim Mohamed | Big Data pipeline, analysis, models and report | Machine learning and conclusion |
+| Maryam Abd Elhady | RideLink database, and the CSV and JSON exports used as seed data | Data, storage and MongoDB |
+| Lojayne Tarek | CI pipeline that tests the shared repository | MapReduce, cleaning and Spark SQL |
