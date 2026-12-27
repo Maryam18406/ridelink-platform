@@ -41,3 +41,12 @@ Results and charts go to `results/`. The report takes every number from `results
 Low memory? `DRIVER_MEM=2g ./run_all.sh`. Fewer months? Delete a file in `data/trips_csv` only if you also change END and TEST_START in `common.py`.
 
 `make_test_data.py` makes a small synthetic data set for a quick code check. A report built from it is marked TEST DATA.
+
+## Step 9. RideLink export (seed data)
+The Software Engineering project exports its six tables as CSV and JSON in `database/exports`. This step loads them into the pipeline:
+```bash
+spark-submit --master local[*] 09_ridelink_seed.py
+```
+It checks that the CSV and JSON files match and that every key is valid, joins the tables into one row per trip, saves them as Parquet, and runs the zone and hour count and the fare query on them.
+Names, phone numbers and emails are left out. The output goes to `results/09_ridelink_seed.json`, and the taxi results do not change.
+Check: the revenue is 540.0 and the average rating is 4.5, the same as on the RideLink dashboard.
