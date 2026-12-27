@@ -52,8 +52,8 @@ Names, phone numbers and emails are left out. The output goes to `results/09_rid
 Check: the revenue is 540.0 and the average rating is 4.5, the same as on the RideLink dashboard.
 
 ## Team
-| Member | Work | Explains in the presentation |
-|---|---|---|
-| Ibrahim Mohamed | Big Data pipeline, analysis, models and report | Machine learning and conclusion |
-| Maryam Abd Elhady | RideLink database, and the CSV and JSON exports used as seed data | Data, storage and MongoDB |
-| Lojayne Tarek | CI pipeline that tests the shared repository | MapReduce, cleaning and Spark SQL |
+| Member | Work |
+|---|---|
+| Ibrahim Mohamed | Big Data pipeline, analysis, models and report |
+| Maryam Abd Elhady | RideLink database, and the CSV and JSON exports used as seed data |
+| Lojayne Tarek | CI pipeline that tests the shared repository |
