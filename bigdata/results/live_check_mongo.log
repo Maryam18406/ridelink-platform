@@ -1,0 +1,80 @@
+
+LIVE MONGODB: 200,000 trip documents
+  1  Show one trip document
+  2  Aggregation: trips and average fare per borough
+  3  Aggregation: busiest zones and hours
+  4  Index: documents checked with and without it
+  5  Location search near Times Square
+  6  Search any zone
+  q  back to the menu
+mongo> 
+db.trips.aggregate([{"$group": {"_id": "$pickup.borough", "trips": {"$sum": 1}, "avg_fare": {"$avg": "$payment.fare"}}}, {"$sort": {"trips": -1}}])
+
+  Manhattan         180,719   $15.20
+  Queens             16,927   $51.28
+  Brooklyn            1,878   $28.81
+  Bronx                 471   $31.95
+  Staten Island           5   $42.99
+
+81 ms
+
+LIVE MONGODB: 200,000 trip documents
+  1  Show one trip document
+  2  Aggregation: trips and average fare per borough
+  3  Aggregation: busiest zones and hours
+  4  Index: documents checked with and without it
+  5  Location search near Times Square
+  6  Search any zone
+  q  back to the menu
+mongo> 
+db.trips.find({"pickup.zone_id": 132, "pickup.hour": 17})   JFK Airport at 17:00
+
+  Without the index     200,000 documents checked   48 ms
+  With the index            605 documents checked   4 ms
+
+LIVE MONGODB: 200,000 trip documents
+  1  Show one trip document
+  2  Aggregation: trips and average fare per borough
+  3  Aggregation: busiest zones and hours
+  4  Index: documents checked with and without it
+  5  Location search near Times Square
+  6  Search any zone
+  q  back to the menu
+mongo> 
+Distance from Times Square in meters [2000]: db.trips.aggregate([{"$geoNear": {"near": {"type": "Point", "coordinates": [-73.9855, 40.758]}, "distanceField": "m", "maxDistance": 2000.0, "key": "pickup.location", "spherical": true}}, {"$group": {"_id": "$pickup.zone", "meters": {"$first": "$m"}, "trips": {"$sum": 1}}}, {"$sort": {"meters": 1}}, {"$limit": 8}])
+
+  Times Sq/Theatre District        230 m    7,005 trips
+  Garment District                 571 m    3,128 trips
+  Clinton East                     599 m    5,303 trips
+  Midtown Center                   658 m    9,517 trips
+  Midtown North                    979 m    5,892 trips
+  Midtown South                   1050 m    4,626 trips
+  Midtown East                    1118 m    7,082 trips
+  Penn Station/Madison Sq West    1209 m    6,866 trips
+
+238 ms
+
+LIVE MONGODB: 200,000 trip documents
+  1  Show one trip document
+  2  Aggregation: trips and average fare per borough
+  3  Aggregation: busiest zones and hours
+  4  Index: documents checked with and without it
+  5  Location search near Times Square
+  6  Search any zone
+  q  back to the menu
+mongo> 
+Part of a zone name, for example JFK or Harlem: db.trips.aggregate([{"$match": {"pickup.zone": {"$regex": "JFK", "$options": "i"}}}, {"$group": {"_id": "$pickup.zone", "trips": {"$sum": 1}, "avg_fare": {"$avg": "$payment.fare"}, "avg_min": {"$avg": "$duration_min"}}}, {"$sort": {"trips": -1}}, {"$limit": 10}])
+
+  JFK Airport                          8,575 trips   $61.65   40.0 min
+
+76 ms
+
+LIVE MONGODB: 200,000 trip documents
+  1  Show one trip document
+  2  Aggregation: trips and average fare per borough
+  3  Aggregation: busiest zones and hours
+  4  Index: documents checked with and without it
+  5  Location search near Times Square
+  6  Search any zone
+  q  back to the menu
+mongo> 
