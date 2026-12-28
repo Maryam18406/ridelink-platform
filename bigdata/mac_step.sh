@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: ./mac_step.sh 0 | 1 | 2 ... 8 | all | from 5 | stop
+# usage: ./mac_step.sh 0 | 1 | 2 ... 9 | all | from 5 | stop
 set -eo pipefail
 cd "$(dirname "$0")"; mkdir -p results data/raw tools
 . ./mac_env.sh
@@ -59,12 +59,14 @@ step4() { say "STEP 4  Spark SQL, CSV vs Parquet"; hdfs_up; job 04_sql_parquet; 
 step5() { say "STEP 5  MongoDB"; hdfs_up; mongo_up; job 05_mongo; }
 step6() { say "STEP 6  Machine learning with MLlib"; hdfs_up; job 06_mllib; }
 step7() { say "STEP 7  Deep learning with TensorFlow"; hdfs_up; job 07_deep; }
+step9() { say "STEP 9  RideLink export as seed data"; hdfs_up; job 09_ridelink_seed; }
 step8() { say "STEP 8  Report"; python 08_report.py; open report.docx || true; }
 
 case "$1" in
-  [0-8]) step$1 2>&1 | tee results/step$1.log; say "STEP $1 FINISHED";;
+  [0-9]) step$1 2>&1 | tee results/step$1.log; say "STEP $1 FINISHED";;
   all) for n in 0 1 2 3 4 5 6 7 8; do step$n 2>&1 | tee results/step$n.log; done; say "EVERYTHING FINISHED";;
   from) for n in 0 $(seq $2 8); do step$n 2>&1 | tee results/step$n.log; done; say "EVERYTHING FINISHED";;
+  servers) hdfs_up; mongo_up;;
   stop) hdfs --daemon stop datanode; hdfs --daemon stop namenode; pkill -f 'mongod --dbpath data/mongo' || true; echo "HDFS and the project's MongoDB are stopped";;
   *) sed -n 2p "$0";;
 esac
